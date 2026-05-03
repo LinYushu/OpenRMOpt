@@ -5,6 +5,8 @@
 #include <opencv2/opencv.hpp>
 #include <Eigen/Dense>
 #include <cstdint>
+#include <condition_variable>
+#include <mutex>
 
 
 namespace rm {
@@ -21,6 +23,8 @@ public:
     bool flip = false;                                      // 是否翻转图像
 
     SwapBuffer<Frame>* buffer = nullptr;                    // 帧双缓冲区
+    std::mutex frame_mutex;
+    std::condition_variable frame_cv;
 
     uint32_t capture_buffer_num = 0;                        // 图像读取的缓冲区数量
     uint32_t* capture_buffer_size = nullptr;                // 图像读取的缓冲区大小, 用于释放内存

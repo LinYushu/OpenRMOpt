@@ -59,6 +59,7 @@ void __stdcall OnHikFrameCallback(unsigned char * pData, MV_FRAME_OUT_INFO_EX* p
     }
 
     camera->buffer->push(frame);
+    camera->frame_cv.notify_one();
 }
 
 // 获取海康相机数量

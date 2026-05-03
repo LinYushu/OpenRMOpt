@@ -39,7 +39,7 @@ public:
         }
         
         std::shared_ptr<T> ret_data = buffer_[pop_index];
-        buffer_[pop_index] = std::make_shared<T>();
+        buffer_[pop_index] = nullptr;
         
         buffer_available_[pop_index] = false;
         
